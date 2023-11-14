@@ -129,9 +129,9 @@ wakeup1(void)의 함수에서 process가 SLEEPING에서 깨어날때 queue에 �
 
 ### <API>
 
-`**getlevel()**`:
+**`getlevel():`**
 
-`return myproc()->level;` 을 통해 구현했습니다
+**`return myproc()->level;`** 을 통해 구현했습니다
 
 **`setPriority(int pid, int priority)`** :
 
@@ -169,29 +169,29 @@ void boosting_queue();
 bool queue_exist(struct proc* p);
 ```
 
-**`push_queue(int level)`** :
+**`push_queue(int level): `** 
 
 해당하는 level의 tail에 proc에 집어넣습니다.
 
 즉, queue에 들어갈떄에는 queue의 뒤에서부터 들어가고, 스케줄링은 앞에서부터 됩니다.
 
-**`pop_queue(struct proc* p)`** : 
+**`pop_queue(struct proc* p): `** 
 
 p가 들어있는 level의 queue의 size를 확인하고 1이라면 queue를 비우고, 나머지의 경우에는 해당하는 proc를 그 process의 level queue에서 빼고 왼쪽으로 당긴다. 만약 head이거나, tail이였다면 당긴 후에 head, tail을 새롭게 설정합니다.
 
-**`move_queue(struct proc* p)`** :
+**`move_queue(struct proc* p): `** 
 
 해당 level로 proc를 옮겨줍니다.
 
-`**push_queue_head(int level, struct proc* p)**` :
+**`push_queue_head(int level, struct proc* p): `**
 
 push_queue() 와는 다르게 해당 proc를 level의 queue의 head에 집어넣고, 기존 queue에 있던 process들을 오른쪽으로 밉니다.
 
-**`boosting queue()`** :
+**`boosting queue(): `** 
 
 L0 큐부터 L1,L2 큐 순으로 & 큐의 head에 해당하는 process 부터 L0에 집어넣고, priority = 3, time_quantum = 0 으로 설정합니다.
 
-**`queue_exist(struct proc* p)`** ; 
+**`queue_exist(struct proc* p): `**  
 
 p의 level에 해당하는 queue에 p가 들어가 있는지를 확인합니다. → 예외처리에 사용됩니다. pop_queue를 하기전에 큐가 존재하는지부터 확인해 예외처리합니다.
 
