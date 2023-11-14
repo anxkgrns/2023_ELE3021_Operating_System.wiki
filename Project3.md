@@ -545,9 +545,9 @@ sync()
 
 → `sync()`가 실패하는 경우에는 -1을 리턴하도록 하는 것은 sysfile.c의 `sys_sync()` 함수에 구현했습니다. 
 
-# Result. 
+# Result
 
-## <TEST>
+## [ TEST ]
 
 ### [ Multi Indirect ]
 
