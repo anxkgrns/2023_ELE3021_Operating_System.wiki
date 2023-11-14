@@ -547,15 +547,13 @@ sync()
 
 # Result
 
----
-
 ## <TEST>
 
 ### [ Multi Indirect ]
 
 1. disk에서 처음부터 만들어진 bigfile이 잘 실행되는지 확인
 
-![Untitled](Wiki%20-%20Project3%20a19004dc9db047e1a6e0ab371c2f82c4/Untitled.png)
+![Untitled](https://github.com/anxkgrns/2023_ELE3021_Operating_System/assets/88487885/0f6660c9-c435-477a-9398-80d55c53a9f7)
 
 → 10MB.txt 파일이 10MB만큼 잘 들어온 것을 확인할 수 있습니다.
 
@@ -565,11 +563,11 @@ sync()
 
 testdir 디렉토리를 만들고 안에서 4MB, 8MB, 12MB의 big file을 만들고 읽을 수 있는지를 확인합니다.
 
-![Untitled](Wiki%20-%20Project3%20a19004dc9db047e1a6e0ab371c2f82c4/Untitled%201.png)
+![Untitled 1](https://github.com/anxkgrns/2023_ELE3021_Operating_System/assets/88487885/602534ad-1207-4ca6-a980-9d712e7a6127)
 
 → 4MB, 8MB, 12MB 파일을 잘 만들어지고, 읽으는 것을 볼 수 있습니다.
 
-![Untitled](Wiki%20-%20Project3%20a19004dc9db047e1a6e0ab371c2f82c4/Untitled%202.png)
+![Untitled 2](https://github.com/anxkgrns/2023_ELE3021_Operating_System/assets/88487885/d73154c5-fa61-4648-9598-ffca6af3a8c1)
 
 → 파일이 ls를 통해 잘 읽는 것을 확인할 수 있습니다.
 
@@ -589,11 +587,11 @@ param.h
 
 1. ln -h testdir/myfile1.txt hardlink → 후에 ls를 입력한 모습
 
-![Untitled](Wiki%20-%20Project3%20a19004dc9db047e1a6e0ab371c2f82c4/Untitled%203.png)
+![Untitled 3](https://github.com/anxkgrns/2023_ELE3021_Operating_System/assets/88487885/8c549f72-826f-451a-ad60-75a990ae44e4)
 
 1. ln -s testdir/myfile1.txt symlink → 후에 ls를 입력한 모습
 
-![Untitled](Wiki%20-%20Project3%20a19004dc9db047e1a6e0ab371c2f82c4/Untitled%204.png)
+![Untitled 4](https://github.com/anxkgrns/2023_ELE3021_Operating_System/assets/88487885/4d085f98-7f13-40d1-9dd0-458afa0c70f7)
 
 → 여기서 file의 type이 4로 나오는 이유는 구현에서 symbolic link file의 type은 4로 나오기 때문입니다. ( `T_SYMLINK` )
 
@@ -603,11 +601,11 @@ param.h
 
 → testdir/myfile.txt 파일을 unlink 시키는 명령어입니다. ( `f_del` 코드를 확인하면 알 수 있습니다. )
 
-![Untitled](Wiki%20-%20Project3%20a19004dc9db047e1a6e0ab371c2f82c4/Untitled%205.png)
+![Untitled 5](https://github.com/anxkgrns/2023_ELE3021_Operating_System/assets/88487885/2eba5f92-e361-4b7d-a4a4-1a8a689074d4)
 
 → testdir 디렉토리에서 myfile1.txt 파일이 삭제된 것을 확인 할 수 있습니다.
 
-![Untitled](Wiki%20-%20Project3%20a19004dc9db047e1a6e0ab371c2f82c4/Untitled%206.png)
+![Untitled 6](https://github.com/anxkgrns/2023_ELE3021_Operating_System/assets/88487885/49e37f91-d028-4b5a-b841-1dde120f969c)
 
 → 그렇지만, myfile1.txt에 대한 hardlink 파일과 symbolic link file는 unlink 되지 않았다는 것을 알 수 있습니다.
 
@@ -639,13 +637,13 @@ int main()
 
 1. cat hardlink
 
-![Untitled](Wiki%20-%20Project3%20a19004dc9db047e1a6e0ab371c2f82c4/Untitled%207.png)
+![Untitled 7](https://github.com/anxkgrns/2023_ELE3021_Operating_System/assets/88487885/03122fcb-5c5c-4391-b4d7-d592377028aa)
 
 → hardlink 파일을 cat을 실행할 경우 알맞게 출력이 됩니다
 
 1. cat symlink
 
-![Untitled](Wiki%20-%20Project3%20a19004dc9db047e1a6e0ab371c2f82c4/Untitled%208.png)
+![Untitled 8](https://github.com/anxkgrns/2023_ELE3021_Operating_System/assets/88487885/2eb978a8-4633-46d2-a6b5-dd874b08fde6)
 
 → symlink 파일은 cat에 의해 열리면, 오류 문자를 내보냅니다.
 
@@ -708,11 +706,11 @@ cat을 통해 파일을 전부 출력하게 되면 시간이 오래 올려, writ
 
 1. myfile 의 [ TEST2 without sync() ] 파트 → 후에 재부팅
 
-![Untitled](Wiki%20-%20Project3%20a19004dc9db047e1a6e0ab371c2f82c4/Untitled%209.png)
+![Untitled 9](https://github.com/anxkgrns/2023_ELE3021_Operating_System/assets/88487885/f896f6e7-afc2-4a40-908d-887d67a83c33)
 
 → 처음에는 myfile6.txt 파일이 작성된 것처럼 보입니다.
 
-![Untitled](Wiki%20-%20Project3%20a19004dc9db047e1a6e0ab371c2f82c4/Untitled%2010.png)
+![Untitled 10](https://github.com/anxkgrns/2023_ELE3021_Operating_System/assets/88487885/a163a9eb-8056-4be5-8ad1-7c9bdaeb968c)
 
 → 하지만, 재부팅 하는 순간 디스크에는 파일이 반영되지 않는 것을 확인 할 수 있습니다.
 
