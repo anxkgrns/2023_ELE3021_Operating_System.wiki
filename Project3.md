@@ -545,7 +545,7 @@ sync()
 
 → `sync()`가 실패하는 경우에는 -1을 리턴하도록 하는 것은 sysfile.c의 `sys_sync()` 함수에 구현했습니다. 
 
-# Result
+# Result. 
 
 ## <TEST>
 
@@ -720,7 +720,6 @@ cat을 통해 파일을 전부 출력하게 되면 시간이 오래 올려, writ
 
 # Trouble shooting
 
----
 
 1. 처음에 dinode의 구조에 D_addr, T_addr를 추가하는 부분에서 `NDIRECT`를 변경해주지 않았더니, assert 부분에서 에러가 나오는 것을 보고, `sizeof(dinode)`가 어떤 값을 나누어야 된다고 인식하고, 변경했습니다. (`NDIRECT` → 10으로 변경)
 2. symblic link file을 구현함에 있어, dinode 구조체에 직접적으로 path를 추가하고 코드를 작성한 경우 알 수 없는 에러가 나오고, path[255]짜리를 구조체에 구현할 수 없어 어려움을 겪는 중, readi, writei를 보고 inode 자체에 그냥 path 데이터를 저장하면 될 것이라 생각해 구현할 수 있었습니다.
